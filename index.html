@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VianneDeFrance</title>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p>VianneDeFrance</p>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#pacotes">Pacotes</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div  id="home" class="header-content">
+      <h1>Paris</h1>
+      <p>Conheça Paris, e viva experiências extraodinarias, o embarque está proximo, junte-se a nós nessa experiência</p>
+      <button>Saiba mais</button>
+    </div>
+  </header>
+
+  <section id="pacotes" class="pacotes">
+    <h1 class="pacotes-title">Conheça nossos pacotes</h1>
+    <h2 class="pacotes-title"> ! O PREÇO DAS PASSAGENS NÃO ESTÁ INCLUSO !</h2>
+
+    <div class="pacotes-cards">
+      <div class="card">
+        <div class="card-tag card-tag-top">
+          <p>Promoção</p>
+        </div>
+        <div class="card-tag card-tag-bottom">
+          <p>R$ 1800,00</p>
+        </div>
+        <img class="card-image" src="assets/paris.jpeg" alt="Paris">
+        <div class="card-content">
+          <h1>Pacote Tour classico em Paris</h1>
+          <ul>
+            <li><i data-feather="calendar"></i>5 noites inclusas</li>
+            <li><i data-feather="camera"></i>Passeio pela cidade</li>
+            <li><i data-feather="map"></i>Passeio de barco no Sena</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag card-tag-top">
+          <p>Promoção</p>
+        </div>
+        <div class="card-tag card-tag-bottom">
+          <p>R$ 1200,00</p>
+        </div>
+        <img class="card-image" src="assets/museum.jpg" alt="Miami">
+        <div class="card-content">
+          <h1>Pacote 4 dias em Paris Cultural!</h1>
+          <ul>
+            <li><i data-feather="coffee"></i>Café da manhã incluso</li>
+            <li><i data-feather="map"></i>Experiência em cafés tradicionais</li>
+            <li><i data-feather="camera"></i>Tour em Montmartre</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag card-tag-top">
+          <p>Promoção</p>
+        </div>
+        <div class="card-tag card-tag-bottom">
+          <p>R$ 2500,00</p>
+        </div>
+        <img class="card-image" src="assets/disneyparis.jpg" alt="Berlim">
+        <div class="card-content">
+          <h1>Pacote Disney!</h1>
+          <ul>
+            <li><i data-feather="coffee"></i>Café da manhã incluso</li>
+            <li><i data-feather="map"></i>Transporte incluso</li>
+            <li><i data-feather="map"></i>Passeio pelo parque e pela cidade</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section  id="servicos" class="servicos">
+    <h1 class="servicos-title">Serviços</h1>
+    <div class="servicos-cards">
+      <div class="card">
+        <i data-feather="map"></i>
+        <div class="card-content">
+          <h3>Tour guiados</h3>
+          <p>Voce pode aproveitar nossos tours guiados para conhecer as melhores atrações da cidade.</p>
+        </div>
+        <button>Saiba mais</button>
+      </div>
+
+      <div class="card">
+        <i data-feather="camera"></i>
+        <div class="card-content">
+          <h3>Fotografia Profissional</h3>
+          <p>Com o nosso serviço de fotografia profissional, capture os momentos mais importantes da sua viagem.</p>
+        </div>
+        <button>Saiba mais</button>
+      </div>
+      
+      <div class="card">
+        <i data-feather="navigation"></i>
+        <div class="card-content">
+          <h3>Aluguel de Veículo</h3>
+          <p>Alugue um veículo de qualidade para facilitar sua experiência durante a viagem.</p>
+        </div>
+        <button>Saiba mais</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="contato">
+    <div class="contato-card">
+      <h1>Entre em contato</h1>
+      <ul>
+        <li><i data-feather="map-pin"></i>Avenida Paris, 2202</li>
+        <li><i data-feather="mail"></i>contato@viannedf.com</li>
+        <li><i data-feather="phone"></i>(44) 3006-2202</li>
+      </ul>
+    </div>
+    <!--The div element for the map -->
+    <div id="map"></div>
+  </section>
+
+
+  <script>
+    // feather icons
+    feather.replace();
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+            });
+        });
+    });
+    // Initialize and add the map
+    function initMap() {
+      // The location of Uluru
+      // var uluru = {lat: -25.344, lng: 131.036};
+      var uluru = { lat: 48.8566, lng: 2.3522 };
+      // The map, centered at Uluru
+      var map = new google.maps.Map(
+    document.getElementById('map'), 
+    { zoom: 12, center: uluru }
+  );
+      // The marker, positioned at Uluru
+      var marker = new google.maps.Marker({ 
+    position: uluru, 
+    map: map 
+  });
+    }
+  </script>
+
+  <script async defer src="https://maps.googleapis.com/maps/api/js?callback=initMap">
+  </script>
+</body>
+
+</html>
